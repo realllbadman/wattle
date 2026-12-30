@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | {{ biz.name }}{% endblock %}
+{% block main %}
+<section class="shophero"><div class="wrap">
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{% if game or q %}<a href="/shop">Shop</a>{% endif %}{% if sub %}<a href="/shop/{{ game.slug }}">{{ game.name }}</a><span>{{ sub.name }}</span>{% else %}<span>{{ game.name if game else ("Search" if q else "Shop") }}</span>{% endif %}</nav>
+    {% if not game and not q %}<p class="kicker">{{ copy.shop.kicker }}</p>{% endif %}
+    <h1>{{ title }}</h1>{% if not game and not q %}<p class="lead">{{ copy.shop.text }}</p>{% endif %}
+    <p class="tally"><b>{{ count }}</b> product{{ "s" if count != 1 }}</p>
+  </div>
+  {% if fan | length == 3 %}<div class="fan" aria-hidden="true">{% for p in fan %}<img src="{{ p.image }}" alt="" width="440" height="440">{% endfor %}</div>{% endif %}
+</div></section>
+<div class="wrap page" id="products">
+  <div class="chips"><a href="/shop" class="{{ 'on' if not game and not q }}">All games <i>{{ total }}</i></a>{% for g in games %}<a href="{{ g.url }}" class="{{ 'on' if game and game.slug == g.slug }}">{{ g.short }} <i>{{ g.count }}</i></a>{% endfor %}</div>
+  {% for g in games if game and g.slug == game.slug and g.subs %}<div class="chips chips-sub"><a href="{{ g.url }}" class="{{ 'on' if not sub }}">All {{ g.name }}</a>{% for s in g.subs %}<a href="{{ s.url }}" class="{{ 'on' if sub and sub.slug == s.slug }}">{{ s.name }} <i>{{ s.count }}</i></a>{% endfor %}</div>{% endfor %}
+  <form class="tools" method="get">
+    <span data-showing data-start="{{ start + 1 }}" data-total="{{ count }}">{% if count %}Showing {{ start + 1 }} to {{ start + items | length }} of {{ count }}{% else %}0 products{% endif %}</span>
+    {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+    <details class="pricefilter"><summary class="btn btn-line">{{ m.icon("filter") }}Price filter{% if lo or hi %} <i>on</i>{% endif %}</summary>
+      <div class="pricebox"><label>Lowest price ($)<input name="min" inputmode="decimal" value="{{ lo }}" placeholder="0"></label><label>Highest price ($)<input name="max" inputmode="decimal" value="{{ hi }}" placeholder="Any"></label>
+        <button class="btn btn-main">Apply</button>{% if lo or hi %}<a href="?{% if q %}q={{ q | urlencode }}&amp;{% endif %}sort={{ sort }}">Clear</a>{% endif %}</div></details>
+    <select name="sort" data-submit aria-label="Sort products">{% for k, v in sorts.items() %}<option value="{{ k }}" {{ "selected" if k == sort }}>{{ v[0] }}</option>{% endfor %}</select>
+    <noscript><button class="btn btn-line">Sort</button></noscript>
+  </form>
+  {% if items %}<div class="grid" data-grid>{% for p in items %}{{ m.card(p) }}{% endfor %}</div>
+  {% else %}<div class="empty"><h2>Nothing matches yet</h2><p>Try fewer words or a wider price range.</p><a class="btn btn-main" href="/shop">See all products</a></div>{% endif %}
+  {% if pages > 1 %}<div data-pager>{% if page_no < pages %}<p class="more"><a class="btn btn-line btn-lg" href="?{{ page_link(page_no + 1) }}" data-more>Load more products</a></p>{% endif %}
+  <nav class="pages" aria-label="Pages">{% if page_no > 1 %}<a href="?{{ page_link(page_no - 1) }}" aria-label="Previous page">{{ m.icon("left") }}</a>{% endif %}{% for n in page_list %}{% if n %}<a href="?{{ page_link(n) }}" class="{{ 'on' if n == page_no }}" {% if n == page_no %}aria-current="page"{% endif %}>{{ n }}</a>{% else %}<span>…</span>{% endif %}{% endfor %}{% if page_no < pages %}<a href="?{{ page_link(page_no + 1) }}" aria-label="Next page">{{ m.icon("right") }}</a>{% endif %}</nav></div>{% endif %}
+
+  {% set guide = copy.shop.guide %}
+  {% if guide and not game and not q and page_no == 1 %}
+  <section class="guide sec">
+    <div class="guide-head"><div><p class="kicker">{{ guide.kicker }}</p><h2>{{ guide.title }}</h2></div>
+      <ol>{% for s in guide.sections %}<li><a href="#guide-{{ loop.index }}"><i>{{ loop.index }}</i>{{ s.title }}</a></li>{% endfor %}<li><a href="#guide-faq"><i>{{ guide.sections | length + 1 }}</i>Shop FAQs</a></li></ol>
+      <a class="btn btn-accent" href="#products">Back to the products {{ m.icon("up") }}</a></div>
+    <p class="lead">{{ guide.intro }}</p>
+    <div class="tiles">{% for t in guide.tiles %}<a href="{{ t.link }}"><img src="{{ t.image }}" alt="" loading="lazy" width="440" height="440"><b>{{ t.name }}</b></a>{% endfor %}</div>
+    <div class="guide-grid">{% for s in guide.sections %}<div class="box {{ 'full' if s.parts }}" id="guide-{{ loop.index }}"><span class="num" aria-hidden="true">{{ loop.index }}</span><h2>{{ s.title }}</h2>{% if s.text %}<p>{{ s.text }}</p>{% endif %}
+      {% if s.parts %}<div class="parts">{% for x in s.parts %}<div><h3>{{ x.title }}</h3><p>{{ x.text }}</p></div>{% endfor %}</div>{% endif %}
+      {% if s.games %}<ul>{% for g in games %}<li><a href="{{ g.url }}">{{ g.name }}</a>: {{ g.count }} product{{ "s" if g.count != 1 }}</li>{% endfor %}</ul>{% endif %}
+      {% if s.list %}<ul>{% for x in s.list %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}</div>{% endfor %}</div>
+    <div class="faq" id="guide-faq"><h2>Shop FAQs</h2><div>{% for f in guide.faq %}<details {{ "open" if loop.first }}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div></div>
+  </section>{% endif %}
+</div>
+{% endblock %}

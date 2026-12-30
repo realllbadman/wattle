@@ -1,0 +1,181 @@
+{
+  "tagline": "Trading cards for Australian collectors",
+  "hero": {
+    "kicker": "Pokémon and other trading cards",
+    "title": "Good things come",
+    "title_accent": "sealed.",
+    "text": "Booster boxes, Elite Trainer Boxes and pre-orders for the games you collect. Pick a box, clear the table and enjoy the opening.",
+    "button": "See what's new",
+    "button2": "Browse pre-orders"
+  },
+  "shop": {
+    "kicker": "The whole shop",
+    "title": "Shop trading cards",
+    "text": "Every box, bundle and pack in one place. Filter by game or price to find yours.",
+    "guide": {
+      "kicker": "Buying guide",
+      "title": "Which one should I get?",
+      "intro": "New to sealed cards, or buying for someone else? Here is what the common products are, and who each one suits.",
+      "tiles": [
+        {
+          "name": "Booster boxes",
+          "link": "/shop/pokemon/booster-boxes",
+          "image": "/static/images/sample/box-150.svg"
+        },
+        {
+          "name": "Elite Trainer Boxes",
+          "link": "/shop/pokemon/elite-trainer-boxes",
+          "image": "/static/images/sample/etb-285.svg"
+        },
+        {
+          "name": "Booster bundles",
+          "link": "/shop?q=booster+bundle",
+          "image": "/static/images/sample/pack-95.svg"
+        },
+        {
+          "name": "Premium collections",
+          "link": "/shop?q=premium+collection",
+          "image": "/static/images/sample/etb-200.svg"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Know your boxes",
+          "text": "Most sealed products are one of these. The product name tells you which.",
+          "parts": [
+            {
+              "title": "Booster box",
+              "text": "Just packs, and lots of them, all from one set. English Pokémon boxes usually hold 36. Pick this if opening packs is the fun part."
+            },
+            {
+              "title": "Elite Trainer Box",
+              "text": "A handful of packs with sleeves, dice and a box to keep it all in. A safe choice for a first purchase or a present."
+            },
+            {
+              "title": "Booster bundle",
+              "text": "A small box of packs, usually six, with no accessories. Good for trying a set without paying for a full booster box."
+            },
+            {
+              "title": "Premium collection",
+              "text": "Packs plus something to show off, such as special promo cards or a playmat. Contents differ a lot, so read the product page."
+            },
+            {
+              "title": "Japanese and Chinese boxes",
+              "text": "These come with fewer cards per pack and their own artwork and sets. Lovely to collect, but check local event rules before you play them."
+            },
+            {
+              "title": "Sealed case",
+              "text": "Several identical boxes in the carton they shipped in. Best for group openings or putting away for later."
+            }
+          ]
+        },
+        {
+          "title": "Browse by game",
+          "text": "Everything we list, sorted by game:",
+          "games": true
+        },
+        {
+          "title": "How buying from us works",
+          "list": [
+            "Prices are in Australian dollars.",
+            "Shipping is added at checkout, before you place your order.",
+            "You never type card details into this website.",
+            "Pre-orders show their expected release date.",
+            "Stuck between two boxes? Message us first."
+          ]
+        },
+        {
+          "title": "Before you order",
+          "list": [
+            "Opening, playing or displaying? Decide that first and the choice gets easier.",
+            "Check the language in the product name.",
+            "If it's a gift, check the release date on pre-orders.",
+            "Get sleeves ready so good pulls stay in good shape."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Booster box or Elite Trainer Box?",
+          "a": "Choose a booster box for the most packs. Choose an Elite Trainer Box if you also want sleeves, dice and storage."
+        },
+        {
+          "q": "Are the prices in Australian dollars?",
+          "a": "Yes, every price on the site is in AUD."
+        },
+        {
+          "q": "How do pre-orders work?",
+          "a": "You order now and we ship when the product is released. The expected date is on the product page, and publishers sometimes move it."
+        },
+        {
+          "q": "When do I see the shipping cost?",
+          "a": "At checkout, before you place your order."
+        },
+        {
+          "q": "Can I ask something first?",
+          "a": "Yes. Use the contact page and tell us which product you're looking at."
+        }
+      ]
+    }
+  },
+  "preorders": {
+    "title": "Pre-orders",
+    "text": "Upcoming releases, soonest first. On release day a product moves off this page and into the regular shop."
+  },
+  "about": {
+    "title": "About Wattle Poke Co",
+    "short": "We're a small Australian card shop named after the wattle, a bright golden flower that's hard to miss when it's in season.",
+    "long": [
+      "Wattle Poke Co is an online shop for people who love trading cards, whether you're chasing a full set, building a deck or buying a first box for someone else.",
+      "We keep things simple. Prices are in Australian dollars, release dates are shown on every pre-order, and a person reads every message you send."
+    ],
+    "features": [
+      {
+        "title": "Sealed product first",
+        "text": "Boxes, bundles and packs across the games we sell."
+      },
+      {
+        "title": "Clear release dates",
+        "text": "Each pre-order shows its date and a live countdown."
+      },
+      {
+        "title": "Australian dollars",
+        "text": "The price you see is in AUD, with shipping shown before you order."
+      },
+      {
+        "title": "People who reply",
+        "text": "Not sure which box to get? Ask us before you buy."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "How do I pay?",
+      "a": "We accept PayID, Osko, bank transfer and Bitcoin. Choose one at checkout and place your order. No money is taken on the website. We show and email you how to pay, and your order ships once the payment clears."
+    },
+    {
+      "q": "When will a pre-order arrive?",
+      "a": "Pre-orders ship when the product is released. The expected date is on the product page, and publishers sometimes move it."
+    },
+    {
+      "q": "Can I mix pre-orders and in-stock items?",
+      "a": "Yes. Items in your cart that are pre-orders are clearly marked, and those ship on release."
+    },
+    {
+      "q": "Where can I check my order?",
+      "a": "Use the order lookup page with your order number and email address."
+    },
+    {
+      "q": "I can't find the box I want. Can you help?",
+      "a": "Send us a message with the name of the set and we'll tell you if we can get it."
+    }
+  ],
+  "closing": {
+    "title": "Ready to open something?",
+    "text": "Have a look through the shop, or ask us for a recommendation."
+  },
+  "newsletter": {
+    "title": "Hear about new drops",
+    "text": "An email when pre-orders open or a favourite is back."
+  }
+}

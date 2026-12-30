@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Your cart | {{ biz.name }}{% endblock %}
+{% block main %}
+<div class="wrap page">{{ m.steps(1) }}<h1>Your cart</h1>
+  <div class="two" id="cartpage"><div data-cartlines></div>
+    <aside class="box" data-cartside><div data-notices></div><div data-sums></div><a class="btn btn-main btn-lg btn-block" href="/checkout" data-tocheckout>Go to checkout</a><h2>Shipping</h2>{{ m.shipping_list(shipping) }}{% if biz.dispatch %}<p>In-stock orders ship within {{ biz.dispatch }} of payment clearing.</p>{% endif %}</aside></div>
+  <div id="cartempty" hidden><div class="empty"><h2>Your cart is empty</h2><p>Add a box or two and they'll show up here.</p><a class="btn btn-main" href="/shop">Browse the shop</a></div>
+    <section class="sec"><div class="sec-head"><h2>New on the shelf</h2>{{ m.arrows("fresh") }}</div>{{ m.row(fresh, "fresh") }}</section></div>
+</div>
+{% endblock %}

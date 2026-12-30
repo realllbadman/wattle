@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Look up an order | {{ biz.name }}{% endblock %}
+{% block main %}<div class="wrap page narrow"><div class="title"><h1>Look up an order</h1><p>Your order number is in your confirmation email and starts with WPC.</p></div>
+<form class="box" id="lookup"><div class="fields"><label class="field"><span>Order number</span><input name="ref" required maxlength="20" placeholder="WPC-"></label><label class="field"><span>Email used for the order</span><input name="email" type="email" required maxlength="200"></label></div><button class="btn btn-main btn-lg">Find my order</button><p class="msg" role="status"></p></form><div id="found"></div></div>{% endblock %}

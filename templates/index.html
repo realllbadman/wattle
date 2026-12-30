@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ biz.name }}: {{ copy.tagline }}{% endblock %}
+{% block main %}
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="kicker">{{ copy.hero.kicker }}</p>
+    <h1>{{ copy.hero.title }} <mark>{{ copy.hero.title_accent }}</mark></h1>
+    <p class="lead">{{ copy.hero.text }}</p>
+    <p class="btns"><a class="btn btn-main btn-lg" href="/shop?sort=newest">{{ copy.hero.button }}</a><a class="btn btn-line btn-lg" href="/pre-orders">{{ copy.hero.button2 }}</a></p>
+    <p class="stats"><span><b>{{ total }}</b> products</span><span><b>{{ games | length }}</b> game{{ "s" if games | length != 1 }}</span>{% if biz.since %}<span>Since <b>{{ biz.since }}</b></span>{% endif %}</p>
+  </div>
+  <div class="shelf">
+    {{ m.puff("a") }}{{ m.puff("b") }}{{ m.puff("c") }}
+    <div class="shelf-items">{% for p in fresh[:3] %}<a href="{{ p.url }}" aria-label="{{ p.name }}"><img src="{{ p.image }}" alt="" width="440" height="440"></a>{% endfor %}</div>
+    <div class="plank"></div>
+    {% if next_pre %}<a class="chip-next" href="{{ next_pre.url }}"><small>Up next, {{ next_pre.release_date | nicedate }}</small><b>{{ next_pre.name }}</b></a>{% endif %}
+  </div>
+</div></section>
+
+<section class="wrap sec"><div class="sec-head"><h2>Pick your game</h2><a href="/shop">See all products</a></div>
+  <div class="games">{% for g in games %}<a class="game" href="{{ g.url }}"><img src="{{ g.image }}" alt="" loading="lazy" width="440" height="440"><span><b>{{ g.name }}</b><small>{{ g.count }} product{{ "s" if g.count != 1 }}</small></span></a>{% endfor %}</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>{% for _ in range(4) %}{% for g in games %}<span>{{ g.short }}</span>{{ m.puff() }}{% endfor %}{% endfor %}</div></div>
+
+{% if fresh %}<section class="wrap sec"><div class="sec-head"><h2>New on the shelf</h2>{{ m.arrows("fresh") }}</div>{{ m.row(fresh, "fresh") }}</section>{% endif %}
+
+{% if next_pre %}<section class="wrap sec"><div class="next">
+  <div><p class="kicker">Next release</p><h2><a href="{{ next_pre.url }}">{{ next_pre.name }}</a></h2><p>Expected {{ next_pre.release_date | nicedate }}</p>{{ m.countdown(next_pre) }}<a class="btn btn-ghost" href="/pre-orders">All pre-orders</a></div>
+  <ul>{% for p in pre %}<li><a href="{{ p.url }}"><img src="{{ p.image }}" alt="" loading="lazy" width="440" height="440"></a><div><a href="{{ p.url }}"><b>{{ p.name }}</b></a><small>{{ p.release_date | nicedate }}</small>{{ m.price(p) }}</div>{{ m.add(p) }}</li>{% endfor %}</ul>
+</div></section>{% endif %}
+
+<section class="wrap sec"><div class="sec-head"><div><h2>The top shelf</h2><p>Cases and collector boxes for big projects.</p></div>{{ m.arrows("top") }}</div>{{ m.row(top, "top") }}</section>
+
+<section class="band"><div class="wrap about">
+  <div><h2>{{ copy.about.title }}</h2><p>{{ copy.about.short }}</p>
+    <ul class="plain">{% if biz.location %}<li><b>Based in</b> {{ biz.location }}</li>{% endif %}{% if biz.email %}<li><b>Email</b> <a href="mailto:{{ biz.email }}">{{ biz.email }}</a></li>{% endif %}{% if biz.hours %}<li><b>Hours</b> {{ biz.hours }}</li>{% endif %}</ul>
+    <a class="btn btn-line" href="/about">More about us</a></div>
+  <div class="feats">{% for f in copy.about.features %}<div>{{ m.puff() }}<h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>{% endfor %}</div>
+</div></section>
+
+<section class="wrap sec faq"><h2>Good to know</h2><div>{% for f in copy.faq %}<details {{ "open" if loop.first }}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div></section>
+
+{% if posts %}<section class="wrap sec"><div class="sec-head"><h2>From the blog</h2><a href="/blog">All posts</a></div><div class="posts">{% for b in posts %}<a class="post" href="/blog/{{ b.slug }}"><small>{{ b.date | nicedate }}</small><h3>{{ b.title }}</h3><p>{{ b.summary }}</p></a>{% endfor %}</div></section>{% endif %}
+
+<section class="wrap sec"><div class="closing">{{ m.puff("a") }}{{ m.puff("b") }}<h2>{{ copy.closing.title }}</h2><p>{{ copy.closing.text }}</p><p class="btns"><a class="btn btn-main btn-lg" href="/shop">Go to the shop</a><a class="btn btn-line btn-lg" href="/contact">Ask a question</a></p></div></section>
+{% endblock %}

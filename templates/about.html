@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ copy.about.title }}{% endblock %}
+{% block main %}
+<div class="wrap page"><div class="title"><h1>{{ copy.about.title }}</h1>{% if biz.since %}<p>Since {{ biz.since }}</p>{% endif %}</div>
+  <div class="prose lead">{% for t in copy.about.long %}<p>{{ t }}</p>{% endfor %}</div>
+  <div class="feats feats-4">{% for f in copy.about.features %}<div>{{ m.puff() }}<h2>{{ f.title }}</h2><p>{{ f.text }}</p></div>{% endfor %}</div>
+  <p class="btns"><a class="btn btn-main" href="/shop">Browse the shop</a><a class="btn btn-line" href="/contact">Contact us</a></p></div>
+{% endblock %}

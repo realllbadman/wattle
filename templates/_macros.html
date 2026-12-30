@@ -1,0 +1,39 @@
+{% macro puff(cls="") %}<svg class="puff {{ cls }}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11"/>{% for x, y in [(34,20),(31.3,28.2),(24.3,33.3),(15.7,33.3),(8.7,28.2),(6,20),(8.7,11.8),(15.7,6.7),(24.3,6.7),(31.3,11.8)] %}<circle cx="{{ x }}" cy="{{ y }}" r="4.6"/>{% endfor %}</svg>{% endmacro %}
+
+{% macro icon(name) %}<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == "search" %}<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>
+{%- elif name == "cart" %}<path d="M3 4h2.5l2.3 11h10l2.2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/>
+{%- elif name == "menu" %}<path d="M4 7h16M4 12h16M4 17h16"/>
+{%- elif name == "order" %}<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>
+{%- elif name == "close" %}<path d="M6 6l12 12M18 6L6 18"/>
+{%- elif name == "left" %}<path d="M15 5l-7 7 7 7"/>
+{%- elif name == "right" %}<path d="M9 5l7 7-7 7"/>
+{%- elif name == "filter" %}<path d="M4 7h16M7 12h10M10 17h4"/>
+{%- elif name == "up" %}<path d="M5 15l7-7 7 7"/>
+{%- elif name == "zoom" %}<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>
+{%- endif %}</svg>{% endmacro %}
+
+{% macro price(p) %}<span class="price">{{ p.price | money }}{% if p.was_price %} <s><span class="sr">Was </span>{{ p.was_price | money }}</s>{% endif %}</span>{% endmacro %}
+
+{% macro badge(p) %}{% if p.preorder %}<span class="badge badge-pre">Pre-order</span>{% elif not p.in_stock %}<span class="badge badge-out">Sold out</span>{% elif p.was_price %}<span class="badge badge-sale">Sale</span>{% endif %}{% endmacro %}
+
+{% macro add(p, cls="") %}{% if p.in_stock %}<button class="btn {{ 'btn-accent' if p.preorder else 'btn-main' }} {{ cls }}" data-add="{{ p.slug }}">{{ "Pre-order" if p.preorder else "Add to cart" }}</button>{% else %}<button class="btn {{ cls }}" disabled>Sold out</button>{% endif %}{% endmacro %}
+
+{% macro countdown(p) %}<div class="count" data-until="{{ p.release_iso }}" role="timer" aria-label="Time until release">
+{% for u in ["Days", "Hours", "Mins", "Secs"] %}<div><b>--</b><span>{{ u }}</span></div>{% endfor %}</div>{% endmacro %}
+
+{% macro card(p, show_date=False) %}<article class="card">
+  <a class="stage" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{{ badge(p) }}<img src="{{ p.image }}" alt="" loading="lazy" width="440" height="440"></a>
+  <div class="card-body">
+    <span class="label">{{ p.label }}</span>
+    <h3><a href="{{ p.url }}">{{ p.name }}</a></h3>
+    {% if show_date and p.preorder %}<span class="small" data-short-until="{{ p.release_iso }}">Out {{ p.release_date | nicedate }}</span>{% endif %}
+    <div class="card-buy">{{ price(p) }}{{ add(p) }}</div>
+  </div>
+</article>{% endmacro %}
+
+{% macro row(items, id) %}<div class="row" id="{{ id }}" tabindex="0" aria-label="Products, scroll sideways">{% for p in items %}{{ card(p) }}{% endfor %}</div>{% endmacro %}
+{% macro arrows(id) %}<span class="arrows"><button class="round" data-scroll="{{ id }}" data-dir="-1" aria-label="Scroll back">{{ icon("left") }}</button><button class="round" data-scroll="{{ id }}" data-dir="1" aria-label="Scroll forward">{{ icon("right") }}</button></span>{% endmacro %}
+
+{% macro shipping_list(shipping) %}<ul class="ship">{% for s in shipping %}<li><span><b>{{ s.label }}</b>{% if s.time %}<small>{{ s.time }}</small>{% endif %}</span>{% if s.key != "tbc" %}<b>{{ s.price | money }}</b>{% endif %}</li>{% endfor %}</ul>{% endmacro %}
+{% macro steps(n) %}<ol class="steps">{% for s in ["Cart", "Checkout", "Done"] %}<li class="{{ 'on' if loop.index <= n }}" {% if loop.index == n %}aria-current="step"{% endif %}><i>{{ loop.index }}</i>{{ s }}</li>{% endfor %}</ol>{% endmacro %}

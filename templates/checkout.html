@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Checkout | {{ biz.name }}{% endblock %}
+{% macro f(name, label, type="text", ac="", req=True, cls="") %}<label class="field {{ cls }}"><span>{{ label }}{% if not req %} <small>(optional)</small>{% endif %}</span><input name="{{ name }}" type="{{ type }}" autocomplete="{{ ac }}" maxlength="200" {{ "required" if req }}></label>{% endmacro %}
+{% block main %}
+<div class="wrap page">
+  <div id="co">{{ m.steps(2) }}<h1>Checkout</h1>
+  <form id="checkout" class="two" novalidate>
+    <div>
+      <fieldset class="box"><legend>Your details</legend><div class="fields">{{ f("first_name", "First name", ac="given-name") }}{{ f("last_name", "Last name", ac="family-name") }}{{ f("email", "Email", "email", "email") }}{{ f("phone", "Phone", "tel", "tel") }}</div></fieldset>
+      <fieldset class="box"><legend>Shipping</legend>
+        {% for s in shipping %}<label class="pick"><input type="radio" name="shipping" value="{{ s.key }}" data-intl="{{ 1 if s.international else 0 }}" {{ "checked" if loop.first }}><span><b>{{ s.label }}</b>{% if s.time %}<small>{{ s.time }}</small>{% endif %}</span>{% if s.key != "tbc" %}<b>{{ s.price | money }}</b>{% endif %}</label>{% endfor %}
+        <div class="fields">
+          <label class="field wide" data-country hidden><span>Country</span><input name="country" autocomplete="country-name" maxlength="200"></label>
+          {{ f("address", "Street address", ac="street-address", cls="wide") }}{{ f("suburb", "Suburb", ac="address-level2") }}
+          <label class="field" data-austate><span>State or territory</span><select name="state" required autocomplete="address-level1"><option value="">Choose</option>{% for s in states %}<option>{{ s }}</option>{% endfor %}</select></label>
+          <label class="field" data-region hidden><span>State or region <small>(optional)</small></span><input name="region" maxlength="200"></label>
+          {{ f("postcode", "Postcode", ac="postal-code") }}
+          <label class="field wide"><span>Order notes <small>(optional)</small></span><textarea name="notes" rows="3" maxlength="4000"></textarea></label></div></fieldset>
+      <fieldset class="box"><legend>Payment</legend><p>No money is taken now. {% if payment_methods %}Choose how you'd like to pay and we'll show you what to do next.{% else %}We'll email you how to pay.{% endif %}</p>
+        {% for pm in payment_methods %}<label class="pick"><input type="radio" name="payment_method" value="{{ pm }}" {{ "checked" if loop.first }}><span><b>{{ pm }}</b></span></label>{% endfor %}</fieldset>
+    </div>
+    <aside class="box"><h2>Order summary</h2><div data-notices></div><div data-colines></div>
+      <div class="coupon"><input id="coupon" placeholder="Coupon code" aria-label="Coupon code" maxlength="30"><button type="button" class="btn btn-line" id="applycoupon">Apply</button></div><p class="msg" id="couponmsg" role="status"></p>
+      <div data-sums></div>
+      <label class="tick"><input type="checkbox" name="terms" required><span>I agree to the <a href="/terms" target="_blank">terms and conditions</a></span></label>
+      <div class="error" id="coerror" role="alert" hidden></div>
+      <button class="btn btn-main btn-lg btn-block" id="place">Place order</button></aside>
+  </form></div>
+  <div id="cartempty" hidden><div class="empty"><h2>Your cart is empty</h2><p>Add something to your cart before checking out.</p><a class="btn btn-main" href="/shop">Browse the shop</a></div></div>
+  <div id="done" class="done" hidden tabindex="-1">{{ m.steps(3) }}{{ m.puff() }}<h1>Thanks, we've got your order</h1><p>Your order number is <b data-ref></b>. Keep it handy: you'll need it to look up your order.</p>
+    <div class="box"><h2>How to pay</h2><div data-pay></div></div><p data-predone hidden>Your order includes a pre-order. It ships when that product is released.</p><a class="btn btn-main" href="/shop">Back to the shop</a></div>
+</div>
+{% endblock %}

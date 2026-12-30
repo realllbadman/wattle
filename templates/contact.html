@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Contact | {{ biz.name }}{% endblock %}
+{% block main %}
+<div class="wrap page"><div class="title"><h1>Contact us</h1><p>Ask about a product, a pre-order or an order you've placed.</p></div>
+  <div class="two"><form class="box" data-form="/api/contact" data-done="Thanks, your message has been sent. We'll reply by email."><div class="fields">
+    <label class="field"><span>Name</span><input name="name" required maxlength="200" autocomplete="name"></label><label class="field"><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+    <label class="field"><span>Phone <small>(optional)</small></span><input name="phone" type="tel" maxlength="200" autocomplete="tel"></label>
+    <label class="field"><span>Topic</span><select name="topic"><option>A product</option><option>A pre-order</option><option>My order</option><option>Something else</option></select></label>
+    <label class="field wide"><span>Message</span><textarea name="message" rows="6" required maxlength="4000"></textarea></label></div>
+    <button class="btn btn-main btn-lg">Send message</button><p class="msg" role="status"></p></form>
+  <aside class="box"><h2>Other ways to reach us</h2><ul class="plain">{% if biz.email %}<li><b>Email</b> <a href="mailto:{{ biz.email }}">{{ biz.email }}</a></li>{% endif %}{% if biz.whatsapp %}<li><b>WhatsApp</b> <a href="https://wa.me/{{ biz.whatsapp }}" target="_blank" rel="noopener">+{{ biz.whatsapp }}</a></li>{% endif %}{% if biz.hours %}<li><b>Hours</b> {{ biz.hours }}</li>{% endif %}{% if biz.location %}<li><b>Based in</b> {{ biz.location }}</li>{% endif %}<li>Already ordered? <a href="/order-lookup">Look up your order</a></li></ul></aside></div></div>
+{% endblock %}

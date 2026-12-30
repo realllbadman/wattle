@@ -1,0 +1,19 @@
+# Runs the shop on the server. Installed by deploy/deploy.sh.
+[Unit]
+Description=Wattle Poke Co store
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/wattle
+EnvironmentFile=/opt/wattle/.env
+# One worker: SQLite and the form limit are designed for a single process.
+ExecStart=/opt/wattle/.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8014
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

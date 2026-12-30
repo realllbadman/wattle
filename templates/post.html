@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ biz.name }}{% endblock %}
+{% block desc %}{{ post.summary }}{% endblock %}
+{% block main %}<div class="wrap page"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="/blog">Blog</a></nav><article class="prose"><h1>{{ post.title }}</h1><p class="small">{{ post.date | nicedate }}</p>{{ post.html | safe }}</article>
+{% if more %}<section class="sec"><h2>Keep reading</h2><div class="posts">{% for b in more %}<a class="post" href="/blog/{{ b.slug }}"><small>{{ b.date | nicedate }}</small><h3>{{ b.title }}</h3><p>{{ b.summary }}</p></a>{% endfor %}</div></section>{% endif %}</div>{% endblock %}

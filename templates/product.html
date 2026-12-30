@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} | {{ biz.name }}{% endblock %}
+{% block desc %}{{ p.name }}. {{ p.bullets | join(". ") }}{% endblock %}
+{% block main %}
+<div class="wrap page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><a href="/shop/{{ p.game.slug }}">{{ p.game.name }}</a>{% if p.sub %}<a href="/shop/{{ p.game.slug }}/{{ p.sub.slug }}">{{ p.sub.name }}</a>{% endif %}<span>{{ p.name }}</span></nav>
+  <div class="pdp">
+    <div class="gallery">
+      <button class="stage big" data-zoom aria-label="Enlarge photo">{{ m.badge(p) }}<img id="mainimg" src="{{ p.image }}" alt="{{ p.name }}" width="440" height="440"><span class="round">{{ m.icon("zoom") }}</span></button>
+      {% if p.images | length > 1 %}<div class="thumbs">{% for i in p.images %}<button data-thumb="{{ i }}" class="{{ 'on' if loop.first }}" aria-label="Photo {{ loop.index }}"><img src="{{ i }}" alt="" width="80" height="80"></button>{% endfor %}</div>{% endif %}
+    </div>
+    <div class="buy">
+      <a class="label" href="/shop/{{ p.game.slug }}">{{ p.game.name }}</a>
+      <h1>{{ p.name }}</h1>
+      <p class="pricebig">{{ m.price(p) }} <small>AUD</small></p>
+      <p>{% if not p.in_stock %}<span class="status out">Sold out</span>{% elif p.preorder %}<span class="status pre">Pre-order</span>{% else %}<span class="status">In stock</span>{% endif %}</p>
+      {% if p.preorder %}<div class="prebox"><b>Expected {{ p.release_date | nicedate }}</b>{{ m.countdown(p) }}<small>Order now and we'll ship it on release.</small></div>{% endif %}
+      {% if p.bullets %}<ul class="bullets">{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+      <div class="addrow" id="addrow">{% if p.in_stock %}<div class="qty"><button data-step="-1" aria-label="One less">−</button><input id="qty" type="number" min="1" max="99" value="1" aria-label="Quantity"><button data-step="1" aria-label="One more">+</button></div>{% endif %}{{ m.add(p, "btn-lg") }}</div>
+      <div class="box"><h2>Shipping</h2>{{ m.shipping_list(shipping) }}
+        {% if biz.dispatch and not p.preorder %}<p>Ships within {{ biz.dispatch }} of payment clearing.</p>{% endif %}{% if min_order %}<p>Minimum order {{ min_order | money }} before shipping.</p>{% endif %}</div>
+      <ul class="plain"><li>All prices in Australian dollars</li><li>Questions? <a href="/contact">Ask us before you buy</a></li></ul>
+    </div>
+  </div>
+  {% set intro, cut, rest = p.description_html.partition("</p>") %}
+  <section class="desc" id="description"><div class="desc-tab"><h2>Description</h2></div>
+    <div class="details"><div class="prose">{{ (intro ~ cut) | safe }}
+      <figure class="desc-photo"><img src="{{ p.images[1] if p.images | length > 1 else p.image }}" alt="{{ p.name }}" width="440" height="440" loading="lazy"><figcaption>{{ p.name }}</figcaption></figure>
+      {{ rest | safe }}</div>
+    <aside class="box side only-desk"><div class="side-top"><img src="{{ p.image }}" alt="" width="440" height="440"><div><b>{{ p.name }}</b>{{ m.price(p) }}</div></div>
+      {% if not p.in_stock %}<span class="status out">Sold out</span>{% elif p.preorder %}<span class="status pre">Pre-order</span>{% else %}<span class="status">In stock</span>{% endif %}
+      {{ m.add(p, "btn-block") }}
+      <ul class="side-facts">{% if biz.location %}<li>Ships from {{ biz.location }}</li>{% endif %}<li>Prices in Australian dollars</li><li>Shipping shown before you order</li></ul></aside></div></section>
+  {% if related %}<section class="sec"><div class="sec-head"><h2>More like this</h2></div><div class="grid">{% for r in related %}{{ m.card(r) }}{% endfor %}</div></section>{% endif %}
+</div>
+<div class="buybar" data-buybar hidden><div class="wrap"><img src="{{ p.image }}" alt="" width="440" height="440"><b>{{ p.name }}</b>{{ m.price(p) }}{{ m.add(p) }}</div></div>
+<dialog class="zoom"><button class="round" aria-label="Close">{{ m.icon("close") }}</button><img src="{{ p.image }}" alt="{{ p.name }}"></dialog>
+{% endblock %}

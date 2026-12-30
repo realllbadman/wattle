@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Blog | {{ biz.name }}{% endblock %}
+{% block main %}<div class="wrap page"><div class="title"><h1>Blog</h1><p>Buying guides and card care, in plain English.</p></div><div class="posts">{% for b in posts %}<a class="post" href="/blog/{{ b.slug }}"><small>{{ b.date | nicedate }}</small><h2>{{ b.title }}</h2><p>{{ b.summary }}</p></a>{% else %}<p>No posts yet.</p>{% endfor %}</div></div>{% endblock %}
