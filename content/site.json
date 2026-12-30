@@ -20,22 +20,22 @@
         {
           "name": "Booster boxes",
           "link": "/shop/pokemon/booster-boxes",
-          "image": "/static/images/sample/box-150.svg"
+          "image": "/static/images/products/surging-sparks-booster-box.webp"
         },
         {
           "name": "Elite Trainer Boxes",
           "link": "/shop/pokemon/elite-trainer-boxes",
-          "image": "/static/images/sample/etb-285.svg"
+          "image": "/static/images/products/prismatic-evolutions-elite-trainer-box-etb.webp"
         },
         {
           "name": "Booster bundles",
           "link": "/shop?q=booster+bundle",
-          "image": "/static/images/sample/pack-95.svg"
+          "image": "/static/images/products/ascended-heroes-booster-bundle.webp"
         },
         {
           "name": "Premium collections",
           "link": "/shop?q=premium+collection",
-          "image": "/static/images/sample/etb-200.svg"
+          "image": "/static/images/products/prismatic-evolutions-premium-figure-collection.webp"
         }
       ],
       "sections": [

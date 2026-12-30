@@ -34,7 +34,7 @@
       <ol>{% for s in guide.sections %}<li><a href="#guide-{{ loop.index }}"><i>{{ loop.index }}</i>{{ s.title }}</a></li>{% endfor %}<li><a href="#guide-faq"><i>{{ guide.sections | length + 1 }}</i>Shop FAQs</a></li></ol>
       <a class="btn btn-accent" href="#products">Back to the products {{ m.icon("up") }}</a></div>
     <p class="lead">{{ guide.intro }}</p>
-    <div class="tiles">{% for t in guide.tiles %}<a href="{{ t.link }}"><img src="{{ t.image }}" alt="" loading="lazy" width="440" height="440"><b>{{ t.name }}</b></a>{% endfor %}</div>
+    <div class="tiles">{% for t in guide.tiles %}<a href="{{ t.link }}"><span class="stage"><img src="{{ t.image }}" alt="" loading="lazy" width="440" height="440"></span><b>{{ t.name }}</b></a>{% endfor %}</div>
     <div class="guide-grid">{% for s in guide.sections %}<div class="box {{ 'full' if s.parts }}" id="guide-{{ loop.index }}"><span class="num" aria-hidden="true">{{ loop.index }}</span><h2>{{ s.title }}</h2>{% if s.text %}<p>{{ s.text }}</p>{% endif %}
       {% if s.parts %}<div class="parts">{% for x in s.parts %}<div><h3>{{ x.title }}</h3><p>{{ x.text }}</p></div>{% endfor %}</div>{% endif %}
       {% if s.games %}<ul>{% for g in games %}<li><a href="{{ g.url }}">{{ g.name }}</a>: {{ g.count }} product{{ "s" if g.count != 1 }}</li>{% endfor %}</ul>{% endif %}
