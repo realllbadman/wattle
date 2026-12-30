@@ -195,3 +195,5 @@ fieldset { min-inline-size:0 } legend { float:left; width:100% } legend + * { cl
 .side-facts { list-style:none; margin:0; padding:14px 0 0; border-top:1px solid var(--line); display:grid; gap:8px; font-size:.88rem; color:var(--soft) } .side-facts li { padding-left:18px; position:relative } .side-facts li::before { content:""; position:absolute; left:2px; top:.5em; width:7px; height:7px; border-radius:50%; background:var(--accent) }
 @media (max-width:1000px) { .desc .details { grid-template-columns:minmax(0,1fr) } }
 @media (max-width:760px) { .desc { margin-top:36px; border-radius:22px } .desc-tab { padding:0 20px } .desc .details { padding:22px 20px 28px } .desc .prose > h2 { font-size:1.35rem } .desc-photo { padding:16px 14px 14px; border-radius:18px } }
+/* Leave room for the live chat button above the buy bar */
+.has-bar .totop { bottom:158px }
