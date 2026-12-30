@@ -6,6 +6,6 @@
   <div class="title"><h1>{{ copy.preorders.title }}</h1><p>{{ copy.preorders.text }}</p></div>
   <div class="chips"><a href="/pre-orders" class="{{ 'on' if not active }}">All games <i>{{ pre_total }}</i></a>{% for g in chips %}<a href="/pre-orders?game={{ g.slug }}" class="{{ 'on' if active == g.slug }}">{{ g.short }} <i>{{ g.count }}</i></a>{% endfor %}</div>
   {% for date, items in groups.items() %}<section class="release"><div class="when"><h2>{{ date | nicedate }}</h2>{{ m.countdown(items[0]) }}</div><div class="grid">{% for p in items %}{{ m.card(p, True) }}{% endfor %}</div></section>
-  {% else %}<div class="empty"><h2>No pre-orders open right now</h2><p>Sign up below and we'll email you when the next one opens.</p><a class="btn btn-main" href="/shop">Shop in-stock products</a></div>{% endfor %}
+  {% else %}<div class="empty"><h2>No pre-orders open right now</h2><p><a href="/signup">Sign up</a> and we'll email you when the next one opens.</p><a class="btn btn-main" href="/shop">Shop in-stock products</a></div>{% endfor %}
 </div>
 {% endblock %}

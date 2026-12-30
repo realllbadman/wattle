@@ -199,6 +199,15 @@
       api(f.dataset.form, values(f)).then(function () { m.textContent = f.dataset.done; f.reset(); }, function (e) { m.textContent = e.message; }).then(function () { b.disabled = false; });
     });
   });
+  var su = $("#signup");
+  if (su) su.addEventListener("submit", function (ev) {
+    ev.preventDefault(); var b = $("button", su), m = $(".msg", su), d = values(su), end = $("#signedup"); b.disabled = true; m.textContent = "";
+    d.games = new FormData(su).getAll("games"); d.agree = !!d.agree;
+    api("/api/newsletter", d).then(function () {
+      $("[data-name]", end).textContent = d.first_name.trim(); $("[data-email]", end).textContent = d.email.trim();
+      su.parentNode.hidden = true; $(".title").hidden = true; end.hidden = false; end.focus(); window.scrollTo(0, 0);
+    }, function (e) { m.textContent = e.message; b.disabled = false; });
+  });
   var lk = $("#lookup");
   if (lk) lk.addEventListener("submit", function (ev) {
     ev.preventDefault(); var m = $(".msg", lk); m.textContent = ""; $("#found").innerHTML = "";

@@ -187,10 +187,30 @@ def test_both_order_emails(c, monkeypatch):
 
 
 def test_forms(c):
+    SIGN = {"first_name": "Sam", "email": "N@example.com", "games": ["magic", "nope"], "agree": True}
     assert c.post("/api/contact", json={"name": "A", "email": "a@example.com", "message": "Hi"}).status_code == 201
     for _ in range(2):
-        assert c.post("/api/newsletter", json={"email": "N@example.com"}).status_code == 201
+        assert c.post("/api/newsletter", json=SIGN).status_code == 201
     assert [s["email"] for s in c.get("/api/admin/signups", auth=AUTH).json()].count("n@example.com") == 1
-    codes = {c.post("/api/newsletter", json={"email": "n@example.com"}).status_code for _ in range(35)}
+    row = c.get("/api/admin/signups", auth=AUTH).json()[0]
+    assert (row["first_name"], row["games"]) == ("Sam", "Magic: The Gathering")
+    assert c.get("/api/admin/signups").status_code == 401
+    assert c.post("/api/newsletter", json={**SIGN, "agree": False}).status_code == 422
+    assert c.get("/signup").status_code == 200 and 'href="/signup"' in c.get("/").text
+    codes = {c.post("/api/newsletter", json=SIGN).status_code for _ in range(35)}
     assert 429 in codes
-    assert json.loads(c.get("/api/admin/stats", auth=AUTH).text)["Newsletter signups"] == 1
+    assert json.loads(c.get("/api/admin/stats", auth=AUTH).text)["Sign ups"] == 1
+
+
+def test_old_signups_table_gets_new_columns(tmp_path, monkeypatch):
+    from sqlalchemy import create_engine, text
+    from backend import database
+    eng = create_engine(f"sqlite:///{tmp_path}/old.db")
+    with eng.begin() as con:
+        con.execute(text("CREATE TABLE signups (id INTEGER PRIMARY KEY, email TEXT, created_at DATETIME)"))
+        con.execute(text("INSERT INTO signups (email) VALUES ('old@example.com')"))
+    monkeypatch.setattr(database, "engine", eng)
+    database.add_missing_columns()
+    database.add_missing_columns()
+    with eng.connect() as con:
+        assert con.execute(text("SELECT email, first_name, games FROM signups")).all() == [("old@example.com", None, None)]

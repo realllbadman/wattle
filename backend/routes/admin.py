@@ -75,7 +75,7 @@ _crud("coupons", Coupon, CouponPatch)
 def stats(db: Session = Depends(get_db)):
     pend = lambda m: db.query(m).filter(m.status == "pending").count()      # noqa: E731
     return {"Orders": db.query(Order).count(), "Orders to action": pend(Order),
-            "Inquiries to answer": pend(Inquiry), "Newsletter signups": db.query(Signup).count()}
+            "Inquiries to answer": pend(Inquiry), "Sign ups": db.query(Signup).count()}
 
 
 @router.post("/coupons", status_code=201)

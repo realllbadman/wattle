@@ -2,6 +2,7 @@
 from fastapi import APIRouter, BackgroundTasks, Depends
 from sqlalchemy.orm import Session
 
+from backend.config import GAMES
 from backend.database import get_db
 from backend.models import Inquiry, Signup
 from backend.schemas import InquiryIn, SignupIn
@@ -22,7 +23,11 @@ def contact(body: InquiryIn, bg: BackgroundTasks, db: Session = Depends(get_db))
 @router.post("/newsletter", status_code=201)
 def newsletter(body: SignupIn, db: Session = Depends(get_db)):
     addr = body.email.lower()
-    if not db.query(Signup).filter(Signup.email == addr).first():
-        db.add(Signup(email=addr))
-        db.commit()
+    row = db.query(Signup).filter(Signup.email == addr).first()
+    if not row:                                    # signing up again updates the details
+        row = Signup(email=addr)
+        db.add(row)
+    row.first_name = body.first_name
+    row.games = ", ".join(g["name"] for g in GAMES if g["slug"] in body.games)
+    db.commit()
     return {"ok": True}

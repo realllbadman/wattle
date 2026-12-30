@@ -84,6 +84,8 @@ class Signup(Base):
     __tablename__ = "signups"
 
     id = Column(Integer, primary_key=True)
+    first_name = Column(Text)
+    games = Column(Text)                   # names, comma separated
     email = Column(Text, unique=True, nullable=False)
     created_at = Column(DateTime, default=_now)
 

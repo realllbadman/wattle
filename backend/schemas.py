@@ -62,7 +62,10 @@ class InquiryIn(BaseModel):
 
 
 class SignupIn(BaseModel):
+    first_name: Short
     email: Email
+    games: list[Short] = Field(default=[], max_length=30)     # game slugs
+    agree: Literal[True]
 
 
 class LookupIn(BaseModel):

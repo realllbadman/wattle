@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign up | {{ biz.name }}{% endblock %}
+{% block main %}
+<div class="wrap page"><div class="title"><h1>Sign up for shop news</h1><p>Be the first to hear when pre-orders open and favourites are back in stock.</p></div>
+  <div class="two"><form class="box" id="signup"><div class="fields">
+    <label class="field"><span>First name</span><input name="first_name" required maxlength="200" autocomplete="given-name"></label>
+    <label class="field"><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>
+    <fieldset><legend>Which games do you collect? <small>(optional)</small></legend><div class="picks">{% for g in games %}<label class="pick"><input type="checkbox" name="games" value="{{ g.slug }}"><span>{{ g.name }}</span></label>{% endfor %}</div></fieldset>
+    <label class="tick"><input type="checkbox" name="agree" required><span>Yes, email me shop news. I can stop at any time. See the <a href="/privacy" target="_blank">privacy policy</a>.</span></label>
+    <button class="btn btn-main btn-lg">Sign up</button><p class="msg" role="status"></p></form>
+  <aside class="box"><h2>What you'll get</h2><ul class="plain"><li>News when pre-orders open</li><li>A heads-up when favourites are back</li><li>News about the games you pick</li></ul><p>You don't need to sign up to order.</p></aside></div>
+  <div class="done" id="signedup" tabindex="-1" hidden>{{ m.puff() }}<h1>You're signed up</h1><p>Thanks, <b data-name></b>. We'll send shop news to <b data-email></b>.</p><div class="btns" style="justify-content:center"><a class="btn btn-main" href="/shop">Shop all products</a></div></div>
+</div>
+{% endblock %}

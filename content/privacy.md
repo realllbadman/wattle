@@ -7,7 +7,7 @@ This page explains what personal information Wattle Poke Co collects, why we nee
 - **When you order:** your name, email, phone number, delivery address, any notes you add, what you bought and the payment method you chose.
 - **When you pay:** the details that come with your payment, such as the name on the bank account, the payment reference, or the Bitcoin transaction.
 - **When you contact us:** your name, email, your phone number if you give it, and your message. This includes messages sent by live chat, email or WhatsApp.
-- **When you join our email list:** your email address.
+- **When you join our email list:** your first name, email address and any games you tell us you collect.
 - **When you visit:** basic technical details that websites receive, such as your IP address, your browser type and the pages you open.
 
 You can look around the shop without telling us who you are. If you order, we need your contact and delivery details to send it.
@@ -54,7 +54,7 @@ We send order emails because you need them. We send shop news only if you joined
 
 ## How long we keep it
 
-We keep order records for as long as tax law requires, which is usually five years. We keep other messages only while we need them to help you, and your email address on our list until you ask us to remove it.
+We keep order records for as long as tax law requires, which is usually five years. We keep other messages only while we need them to help you, and your email list details until you ask us to remove them.
 
 ## Keeping it safe
 

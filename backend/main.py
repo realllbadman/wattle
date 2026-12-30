@@ -16,7 +16,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend import blog, catalog, config
 from backend.catalog import ROOT
-from backend.database import Base, SessionLocal, engine, get_db
+from backend.database import Base, SessionLocal, add_missing_columns, engine, get_db
 from backend.routes import admin, forms, orders
 
 STATIC, CONTENT = ROOT / "static", ROOT / "content"
@@ -33,6 +33,7 @@ templates = Jinja2Templates(env=env)
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
+    add_missing_columns()
     with SessionLocal() as db:
         catalog.sync_products(db)
     yield
@@ -178,7 +179,8 @@ def _simple(path: str, template: str):
 
 
 for _path, _tpl in (("/cart", "cart.html"), ("/checkout", "checkout.html"), ("/about", "about.html"),
-                    ("/contact", "contact.html"), ("/order-lookup", "lookup.html")):
+                    ("/contact", "contact.html"), ("/order-lookup", "lookup.html"),
+                    ("/signup", "signup.html")):
     _simple(_path, _tpl)
 
 
@@ -234,7 +236,7 @@ def robots(db: Session = Depends(get_db)):
 def sitemap(request: Request, db: Session = Depends(get_db)):
     base = config.BUSINESS["url"] or str(request.base_url).rstrip("/")
     products = catalog.all_products(db)
-    paths = ["/", "/shop", "/pre-orders", "/about", "/contact", "/blog", "/terms", "/privacy"]
+    paths = ["/", "/shop", "/pre-orders", "/about", "/contact", "/signup", "/blog", "/terms", "/privacy"]
     for g in catalog.games_in_use(products):
         paths += [g["url"], *(s["url"] for s in g["subs"])]
     paths += [p["url"] for p in products] + [f"/blog/{b['slug']}" for b in blog.posts()]
