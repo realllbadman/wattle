@@ -182,7 +182,8 @@ def games_in_use(products: list[dict]) -> list[dict]:
             if n:
                 subs.append({**s, "count": n, "url": f"/shop/{g['slug']}/{s['slug']}"})
         out.append({**g, "short": g.get("short", g["name"]), "count": len(mine), "subs": subs,
-                    "image": mine[0]["image"], "url": f"/shop/{g['slug']}"})
+                    "image": next((p["image"] for p in mine if p["image"] != NO_PHOTO), NO_PHOTO),
+                    "url": f"/shop/{g['slug']}"})
     return out
 
 

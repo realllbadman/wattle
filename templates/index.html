@@ -7,7 +7,7 @@
     <h1>{{ copy.hero.title }} <mark>{{ copy.hero.title_accent }}</mark></h1>
     <p class="lead">{{ copy.hero.text }}</p>
     <p class="btns"><a class="btn btn-main btn-lg" href="/shop?sort=newest">{{ copy.hero.button }}</a><a class="btn btn-line btn-lg" href="/pre-orders">{{ copy.hero.button2 }}</a></p>
-    <p class="stats"><span><b>{{ total }}</b> products</span><span><b>{{ games | length }}</b> game{{ "s" if games | length != 1 }}</span>{% if biz.since %}<span>Since <b>{{ biz.since }}</b></span>{% endif %}</p>
+    <p class="stats"><span><b>{{ total }}</b> products</span><span>{% set n = games | rejectattr("slug", "equalto", "accessories") | list | length %}<b>{{ n }}</b> game{{ "s" if n != 1 }}</span>{% if biz.since %}<span>Since <b>{{ biz.since }}</b></span>{% endif %}</p>
   </div>
   <div class="shelf">
     {{ m.puff("a") }}{{ m.puff("b") }}{{ m.puff("c") }}

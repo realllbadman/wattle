@@ -42,7 +42,7 @@
       <p>{{ copy.about.short }}{% if biz.since %} Since {{ biz.since }}.{% endif %}</p>
       {% if biz.location %}<p>{{ biz.location }}</p>{% endif %}{% if biz.email %}<p><a href="mailto:{{ biz.email }}">{{ biz.email }}</a></p>{% endif %}</div>
     <div><h2>Shop</h2><a href="/shop">Shop all</a><a href="/pre-orders">Pre-orders</a>{% for g in games %}<a href="{{ g.url }}">{{ g.name }}</a>{% endfor %}</div>
-    <div><h2>Help</h2><a href="/about">About us</a><a href="/contact">Contact</a><a href="/order-lookup">Look up an order</a><a href="/blog">Blog</a><a href="/terms">Terms and conditions</a><a href="/privacy">Privacy policy</a></div>
+    <div><h2>Help</h2><a href="/about">About us</a><a href="/contact">Contact</a><a href="/order-lookup">Look up an order</a><a href="/blog">Blog</a><a href="/terms">Terms and conditions</a><a href="/privacy">Privacy policy</a><a href="/admin" rel="nofollow">Admin login</a></div>
     <div><h2>{{ copy.newsletter.title }}</h2><p>{{ copy.newsletter.text }}</p>
       <p><a class="btn btn-accent" href="/signup">Sign up</a></p></div>
   </div>
@@ -57,7 +57,7 @@
   <form class="search" action="/shop" role="search" data-search>{{ m.icon("search") }}<input name="q" type="search" autocomplete="off" placeholder="Find a set, box or game" aria-label="Search products"><div class="hits" hidden></div></form>
   <nav aria-label="Menu"><a href="/shop">Shop all <i>{{ total }}</i></a><a href="/pre-orders">Pre-orders</a>
   {% for g in games %}<a href="{{ g.url }}">{{ g.name }} <i>{{ g.count }}</i></a>{% for s in g.subs %}<a class="sub" href="{{ s.url }}">{{ s.name }} <i>{{ s.count }}</i></a>{% endfor %}{% endfor %}
-  <hr><a href="/blog">Blog</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/order-lookup">Look up an order</a><a href="/signup">Sign up for news</a></nav>
+  <hr><a href="/blog">Blog</a><a href="/about">About us</a><a href="/contact">Contact</a><a href="/order-lookup">Look up an order</a><a href="/signup">Sign up for news</a><a href="/admin" rel="nofollow">Admin login</a></nav>
 </div></div>
 <div class="drawer right" id="cart" role="dialog" aria-modal="true" aria-label="Cart" hidden><div class="panel">
   <div class="panel-head"><b>Your cart</b><button class="round" data-close aria-label="Close">{{ m.icon("close") }}</button></div>

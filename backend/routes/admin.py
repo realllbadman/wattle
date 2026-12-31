@@ -2,9 +2,10 @@
 import io
 import json
 import secrets
+import time
 import uuid
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from PIL import Image, ImageOps
 from sqlalchemy.orm import Session
@@ -14,18 +15,23 @@ from backend.config import env_str
 from backend.database import get_db
 from backend.models import Coupon, Inquiry, Order, Product, Signup
 from backend.schemas import CouponIn, CouponPatch, InquiryPatch, OrderPatch, ProductPatch
+from backend.services.ratelimit import login_tries
 
 USER, PASSWORD = env_str("ADMIN_USERNAME", "admin"), env_str("ADMIN_PASSWORD")
 UPLOADS = ROOT / "static" / "uploads"
 security = HTTPBasic(auto_error=False)
 
 
-def require_admin(c: HTTPBasicCredentials | None = Depends(security)):
+def require_admin(request: Request, c: HTTPBasicCredentials | None = Depends(security)):
     if not PASSWORD or PASSWORD == "change-me":
         raise HTTPException(503, "Set ADMIN_PASSWORD in .env first.")
-    ok = c and secrets.compare_digest(c.username.encode(), USER.encode()) \
+    if not c:
+        raise HTTPException(401, "Please sign in")
+    wrong = login_tries(request)
+    ok = secrets.compare_digest(c.username.encode(), USER.encode()) \
         and secrets.compare_digest(c.password.encode(), PASSWORD.encode())
     if not ok:
+        wrong.append(time.monotonic())
         # No WWW-Authenticate header, so the page's own login form is used.
         raise HTTPException(401, "Wrong username or password")
 

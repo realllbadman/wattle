@@ -5,7 +5,7 @@
   <div class="two"><form class="box" id="signup"><div class="fields">
     <label class="field"><span>First name</span><input name="first_name" required maxlength="200" autocomplete="given-name"></label>
     <label class="field"><span>Email</span><input name="email" type="email" required maxlength="200" autocomplete="email"></label></div>
-    <fieldset><legend>Which games do you collect? <small>(optional)</small></legend><div class="picks">{% for g in games %}<label class="pick"><input type="checkbox" name="games" value="{{ g.slug }}"><span>{{ g.name }}</span></label>{% endfor %}</div></fieldset>
+    <fieldset><legend>Which games do you collect? <small>(optional)</small></legend><div class="picks">{% for g in games if g.slug != "accessories" %}<label class="pick"><input type="checkbox" name="games" value="{{ g.slug }}"><span>{{ g.name }}</span></label>{% endfor %}</div></fieldset>
     <label class="tick"><input type="checkbox" name="agree" required><span>Yes, email me shop news. I can stop at any time. See the <a href="/privacy" target="_blank">privacy policy</a>.</span></label>
     <button class="btn btn-main btn-lg">Sign up</button><p class="msg" role="status"></p></form>
   <aside class="box"><h2>What you'll get</h2><ul class="plain"><li>News when pre-orders open</li><li>A heads-up when favourites are back</li><li>News about the games you pick</li></ul><p>You don't need to sign up to order.</p></aside></div>

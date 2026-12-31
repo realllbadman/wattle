@@ -118,6 +118,24 @@ def test_preorder_turns_into_stock_on_release_day(c, monkeypatch):
     assert not q(c, ("future", 1))["lines"][0]["preorder"] and "Future" not in c.get("/pre-orders").text
 
 
+def test_hash_inside_a_setting_is_kept(monkeypatch):
+    for raw, want in (("abc#123", "abc#123"), ("abc # note", "abc"), ("# note", ""), ("'a#b'  # note", "a#b"), ("", "")):
+        monkeypatch.setenv("X_TEST", raw)
+        assert config.env_str("X_TEST") == want
+
+
+def test_admin_link_and_wrong_password_limit(c):
+    assert 'href="/admin"' in c.get("/").text
+    for _ in range(ratelimit.LOGIN_LIMIT):
+        assert c.get("/api/admin/stats").status_code == 401                          # no password sent: not counted
+    assert c.get("/api/admin/stats", auth=AUTH).status_code == 200
+    for _ in range(ratelimit.LOGIN_LIMIT):
+        assert c.get("/api/admin/stats", auth=("admin", "no")).status_code == 401
+    assert c.get("/api/admin/stats", auth=("admin", "no")).status_code == 429
+    assert c.get("/api/admin/stats", auth=AUTH).status_code == 429                   # so guesses can't slip through
+    ratelimit._hits.clear()
+
+
 def test_admin_changes_survive_restart(c):
     assert c.get("/api/admin/orders").status_code == 401
     body = {"price": 90, "was_price": None, "in_stock": True, "release_date": None}

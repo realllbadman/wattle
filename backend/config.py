@@ -1,6 +1,7 @@
 """All settings, read from .env. Imported by routes and services."""
 import datetime as dt
 import os
+import re
 from zoneinfo import ZoneInfo
 
 from dotenv import load_dotenv
@@ -14,11 +15,12 @@ def env_str(key: str, default: str = "") -> str:
 
     systemd's EnvironmentFile keeps inline comments that python-dotenv strips,
     so the same .env could otherwise behave differently on the server.
+    A # with no space before it is part of the value (passwords use it).
     """
     raw = os.getenv(key)
     if raw is None:
         raw = default
-    return raw.split("#", 1)[0].strip().strip("\"'")
+    return re.split(r"(?:^|\s)#", raw, maxsplit=1)[0].strip().strip("\"'")
 
 
 # The shop's own clock: decides when sales end and pre-orders release.
@@ -141,5 +143,6 @@ GAMES = [
     {"slug": "riftbound", "name": "Riftbound", "subs": []},
     {"slug": "gundam", "name": "Gundam", "subs": []},
     {"slug": "anime", "name": "Anime card games", "short": "Anime", "subs": []},
+    {"slug": "accessories", "name": "Accessories", "subs": []},
 ]
 GAME_BY_SLUG = {g["slug"]: g for g in GAMES}
